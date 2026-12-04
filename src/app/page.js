@@ -2,6 +2,51 @@ import Image from "next/image";
 import Link from "next/link";
 import { GoogleAnalytics } from '@next/third-parties/google'
 
+const locations = {
+  "Crunch Bearden": "https://www.crunch.com/locations/bearden",
+  "Crunch Fountain City": "https://www.crunch.com/locations/fountain-city",
+  "Climbing Roots, South Knox": "https://climbingroots.com/",
+};
+
+const classTypes = {
+  hotVinyasa: {
+    icon: "🌊",
+    name: "Hot Vinyasa Flow",
+    heat: "🔥 Heated · 90°",
+    description: "A slow flow with longer holds to deepen each pose. Challenging and strengthening.",
+  },
+  hotPower: {
+    icon: "💪",
+    name: "Hot Power",
+    heat: "🔥🔥 Heated · 100°",
+    description: "A faster flow that adds complexity each round. High energy and fun!",
+  },
+  vinyasa: {
+    icon: "🌿",
+    name: "Vinyasa Flow",
+    heat: "Not heated",
+    description: "Linking breath to movement in a steady, creative flow. All levels welcome.",
+  },
+  climbers: {
+    icon: "🧗",
+    name: "Yoga for Climbers",
+    heat: "Not heated",
+    description: "Opens up the hips, shoulders, and forearms to help you recover and climb stronger.",
+  },
+};
+
+const schedule = [
+  { day: "Monday", classes: [{ time: "6:00pm", location: "Crunch Bearden", type: "hotVinyasa" }] },
+  { day: "Tuesday", classes: [{ time: "6:30pm", location: "Crunch Fountain City", type: "hotPower" }] },
+  { day: "Thursday", classes: [{ time: "6:00pm", location: "Climbing Roots, South Knox", type: "vinyasa" }] },
+  {
+    day: "Saturday",
+    classes: [
+      { time: "10:00am", location: "Climbing Roots, South Knox", type: "climbers" },
+      { time: "12:00pm", location: "Crunch Bearden", type: "hotVinyasa" },
+    ],
+  },
+];
 
 export default function Home() {
   return (
@@ -47,23 +92,38 @@ export default function Home() {
           <br />
           <hr />
         </section>
-        <section>
-          <h3 className="text-3xl text-center">Classes & Purpose</h3>
-          <p className="text-lg">My classes are designed to be fun and challenging, while also being accessible to all levels of practitioners. I strive to create a welcoming and inclusive environment for all students. 👏</p>
-          <p>I specialize in teaching yoga. 📍 Currently, you can find me at <a
-            className="link link-hover"
-            href="https://www.crunch.com/locations/fountain-city" target="_blank"
-            rel="noopener noreferrer"
-          >Crunch Fitness in Fountain City</a>, <a
-            className="link link-hover"
-            href="https://pourtaproom.com/index.php/locations/pour-taproom-knoxville/" target="_blank"
-            rel="noopener noreferrer"
-          >Pour Taproom</a> in the Old City and occasionally at <a
-          className="link link-hover"
-          href="https://www.yogasix.com/location/bearden" target="_blank"
-          rel="noopener noreferrer"
-        >Yoga Six in Bearden</a>.</p>
-        <p>Each location has their own rules for booking, most places have options for drop-in visits or a free trials.</p>
+        <section className="w-full">
+          <h3 className="text-3xl text-center">Class Schedule</h3>
+          <p className="text-center mt-2 opacity-80">Fun, challenging, and open to all levels. 👏 Book through each location. Most offer drop-ins or free trials.</p>
+
+          <ul className="flex flex-col gap-4 mt-6">
+            {schedule.map(({ day, classes }) => (
+              <li key={day} className="card bg-base-200 shadow-sm">
+                <div className="card-body p-5 gap-3">
+                  <h4 className="text-2xl font-bold">{day}</h4>
+                  <ul className="flex flex-col divide-y divide-base-300">
+                    {classes.map(({ time, location, type }) => {
+                      const c = classTypes[type];
+                      return (
+                        <li key={time + location} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
+                          <p className="text-lg font-semibold">{time}</p>
+                          <a
+                            className="link link-hover"
+                            href={locations[location]}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >📍 {location}</a>
+                          <p className="mt-2 font-semibold">{c.icon} {c.name} <span className="font-normal opacity-70">· {c.heat}</span></p>
+                          <p className="text-sm opacity-80">{c.description}</p>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ul>
+
           <br />
           <hr />
           <br />
@@ -84,35 +144,6 @@ export default function Home() {
             Sign Up for This Class
           </Link>
         </section> */}
-          <br />
-                    <br />
-          <hr />
-          <br />
-          <h4 className="text-2xl">💪 Power Yoga</h4>
-          <p className="text-lg">I really enjoy teaching power classes. Using a faster flow and adding complexity to the postures each round of flow. ✨ High energy and fun!</p>
-          <br />
-              <h5 className="text-lg font-bold">Tuesdays at 6:15pm</h5>
-              <h6>Crunch Fitness, Fountain City</h6>
-              <ul>
-            <li>🔥🔥 100 Degrees</li>
-            <li>⏰ 60 Minutes</li>
-            <li>🙏 Balancing & Pulsing</li>
-          </ul>
-          <br />
-             <a
-            className="btn btn-secondary w-full sm:w-auto md:w-[240px]"
-            href="https://www.crunch.com/locations/fountain-city" target="_blank"
-            rel="noopener noreferrer"
-          >
-            Book at Crunch Fitness
-          </a>
-          {/* <br />
-          <br />
-          <h4 className="text-2xl">🌊 Slow Flow Yoga</h4>
-          <p className="text-lg">In slow flow we hold the postures for a longer period of time than power. This gives enough time to deepen each pose. Challenging and strengthening!</p> */}
-          <br />
-          <br />
-          <hr />
         </section>
         <section>
         <h3 className="text-2xl">🧪 Methodologies</h3>
