@@ -82,13 +82,6 @@ export default function Home() {
             rel="noopener noreferrer"
           >
           Playlists</a>
-          <a
-            className="btn btn-secondary w-full sm:w-auto md:w-[158px]"
-            href="https://venmo.com/u/Joyogaflow" target="_blank"
-            rel="noopener noreferrer"
-          >
-            Venmo
-          </a>
           <br />
           <hr />
         </section>
