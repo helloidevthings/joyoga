@@ -71,15 +71,83 @@ const peakPostures = {
   ],
 };
 
+// Map the weekly schedule to schema.org Event data so AI answer engines and search
+// results can cite accurate class times, types, and locations. Generated from the
+// `schedule` data above, so it stays in sync automatically.
+const DAY_SCHEMA = {
+  Monday: "https://schema.org/Monday",
+  Tuesday: "https://schema.org/Tuesday",
+  Wednesday: "https://schema.org/Wednesday",
+  Thursday: "https://schema.org/Thursday",
+  Friday: "https://schema.org/Friday",
+  Saturday: "https://schema.org/Saturday",
+  Sunday: "https://schema.org/Sunday",
+};
+
+function to24Hour(time) {
+  const match = time.match(/^(\d+):(\d+)(am|pm)$/i);
+  if (!match) return undefined;
+  let hours = parseInt(match[1], 10);
+  const minutes = match[2];
+  const period = match[3].toLowerCase();
+  if (period === "pm" && hours !== 12) hours += 12;
+  if (period === "am" && hours === 12) hours = 0;
+  return `${String(hours).padStart(2, "0")}:${minutes}`;
+}
+
+const classEventsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": schedule.flatMap(({ day, classes }) =>
+    classes.map(({ time, location, type }) => {
+      const c = classTypes[type];
+      return {
+        "@type": "Event",
+        name: `${c.name} with Joyanna`,
+        description: c.description,
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        eventStatus: "https://schema.org/EventScheduled",
+        eventSchedule: {
+          "@type": "Schedule",
+          byDay: DAY_SCHEMA[day],
+          startTime: to24Hour(time),
+          repeatFrequency: "P1W",
+          scheduleTimezone: "America/New_York",
+        },
+        performer: { "@type": "Person", name: "Joyanna" },
+        organizer: {
+          "@type": "Person",
+          name: "Joyanna",
+          url: "https://joyogaflow.com",
+        },
+        location: {
+          "@type": "Place",
+          name: location,
+          url: locations[location],
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Knoxville",
+            addressRegion: "TN",
+            addressCountry: "US",
+          },
+        },
+      };
+    })
+  ),
+};
+
 export default function Home() {
   return (
     <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
       <GoogleAnalytics gaId="G-5ZJY5MZT6M" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(classEventsJsonLd) }}
+      />
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-center w-full max-w-3xl mx-auto">
 
         <Image
           src="/joyanna-profile-yoga-md.jpg"
-          alt="Joyoga Logo"
+          alt="Joyanna, yoga instructor in Knoxville, TN"
           width={200}
           height={200}
           className="rounded-full"
