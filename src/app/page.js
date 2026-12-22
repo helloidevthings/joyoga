@@ -64,7 +64,11 @@ const subs = [
 const peakPostures = {
   intro: "Preview this week's peak postures before class — all in one reel. 🎥",
   reelUrl: "https://www.instagram.com/reel/DglMUC5x8Tm/",
-  postures: ["Wide-Legged Rocker", "Toppling Tree", "Star Pose"],
+  postures: [
+    { emoji: "🎅", name: "Elf on a Shelf", aka: "Wide-Legged Rocker" },
+    { emoji: "🎄", name: "Toppling Tree" },
+    { emoji: "⭐️", name: "Star Pose" },
+  ],
 };
 
 export default function Home() {
@@ -195,17 +199,18 @@ export default function Home() {
             <h3 className="text-3xl text-center">This Week&apos;s Peak Postures</h3>
             <p className="text-center mt-2 opacity-80">{peakPostures.intro}</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-              {peakPostures.postures.map((posture) => (
+              {peakPostures.postures.map(({ emoji, name, aka }) => (
                 <a
-                  key={posture}
+                  key={name}
                   className="card bg-base-200 shadow-sm hover:shadow-md transition-shadow"
                   href={peakPostures.reelUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <div className="card-body p-5 items-center text-center gap-2">
-                    <span className="text-3xl">🧘‍♀️</span>
-                    <p className="font-semibold">{posture}</p>
+                    <span className="text-3xl">{emoji}</span>
+                    <p className="font-semibold">{name}</p>
+                    {aka && <p className="text-xs opacity-60">aka {aka}</p>}
                     <span className="link link-primary text-sm">Watch on Instagram ↗</span>
                   </div>
                 </a>
