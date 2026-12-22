@@ -64,27 +64,109 @@ const subs = [
 const peakPostures = {
   intro: "Preview this week's peak postures before class — all in one reel. 🎥",
   reelUrl: "https://www.instagram.com/reel/DglMUC5x8Tm/",
-  postures: ["Wide-Legged Rocker", "Toppling Tree", "Star Pose"],
+  postures: [
+    { emoji: "🎅", name: "Elf on a Shelf", aka: "Wide-Legged Rocker" },
+    { emoji: "🎄", name: "Toppling Tree" },
+    { emoji: "⭐️", name: "Star Pose" },
+  ],
+};
+
+// Map the weekly schedule to schema.org Event data so AI answer engines and search
+// results can cite accurate class times, types, and locations. Generated from the
+// `schedule` data above, so it stays in sync automatically.
+const DAY_SCHEMA = {
+  Monday: "https://schema.org/Monday",
+  Tuesday: "https://schema.org/Tuesday",
+  Wednesday: "https://schema.org/Wednesday",
+  Thursday: "https://schema.org/Thursday",
+  Friday: "https://schema.org/Friday",
+  Saturday: "https://schema.org/Saturday",
+  Sunday: "https://schema.org/Sunday",
+};
+
+function to24Hour(time) {
+  const match = time.match(/^(\d+):(\d+)(am|pm)$/i);
+  if (!match) return undefined;
+  let hours = parseInt(match[1], 10);
+  const minutes = match[2];
+  const period = match[3].toLowerCase();
+  if (period === "pm" && hours !== 12) hours += 12;
+  if (period === "am" && hours === 12) hours = 0;
+  return `${String(hours).padStart(2, "0")}:${minutes}`;
+}
+
+const classEventsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": schedule.flatMap(({ day, classes }) =>
+    classes.map(({ time, location, type }) => {
+      const c = classTypes[type];
+      return {
+        "@type": "Event",
+        name: `${c.name} with Joyanna`,
+        description: c.description,
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        eventStatus: "https://schema.org/EventScheduled",
+        eventSchedule: {
+          "@type": "Schedule",
+          byDay: DAY_SCHEMA[day],
+          startTime: to24Hour(time),
+          repeatFrequency: "P1W",
+          scheduleTimezone: "America/New_York",
+        },
+        performer: { "@type": "Person", name: "Joyanna" },
+        organizer: {
+          "@type": "Person",
+          name: "Joyanna",
+          url: "https://joyogaflow.com",
+        },
+        location: {
+          "@type": "Place",
+          name: location,
+          url: locations[location],
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Knoxville",
+            addressRegion: "Tennessee",
+            addressCountry: "US",
+          },
+        },
+      };
+    })
+  ),
 };
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
+    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-inter)]">
       <GoogleAnalytics gaId="G-5ZJY5MZT6M" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(classEventsJsonLd) }}
+      />
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-center w-full max-w-3xl mx-auto">
 
         <Image
-          src="/joyanna-profile-yoga-md.jpg"
-          alt="Joyoga Logo"
+          src="/joyanna-profile-pic.jpg"
+          alt="Joyanna, yoga instructor in Knoxville, Tennessee"
           width={200}
           height={200}
+          priority
           className="rounded-full"
         />
-        <section className="justify-items-center text-center">
-          <h1 className="text-4xl md:text-6xl lg:txt-8xl space-y-5">Joyoga</h1>
-          <h2 className="text-2xl space-y-2 md:text-3xl lg:txt-4xl text-align-center">Yoga is a Moving Meditation</h2>
+        <section className="justify-items-center text-center -mt-6">
+          <h1 className="flex justify-center">
+            <Image
+              src="/joyanna-yoga-logo.svg"
+              alt="Joyanna Yoga"
+              width={300}
+              height={126}
+              priority
+              className="w-[220px] md:w-[300px] h-auto"
+            />
+          </h1>
+          <h2 className="text-2xl space-y-2 md:text-3xl lg:txt-4xl text-align-center mt-6">Yoga is a Moving Meditation</h2>
           <p>
-            <span className="text-lg font-bold">Joyanna</span> is a yoga instructor based in Knoxville, TN. Joyanna is passionate about helping others find their own joy through movement and mindfulness.
+            <span className="text-lg font-bold">Joyanna</span> is a yoga instructor based in Knoxville, Tennessee. Joyanna is passionate about helping others find their own joy through movement and mindfulness.
           </p>
         </section>
         <section className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center sm:justify-center w-full">
@@ -195,17 +277,18 @@ export default function Home() {
             <h3 className="text-3xl text-center">This Week&apos;s Peak Postures</h3>
             <p className="text-center mt-2 opacity-80">{peakPostures.intro}</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-              {peakPostures.postures.map((posture) => (
+              {peakPostures.postures.map(({ emoji, name, aka }) => (
                 <a
-                  key={posture}
+                  key={name}
                   className="card bg-base-200 shadow-sm hover:shadow-md transition-shadow"
                   href={peakPostures.reelUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <div className="card-body p-5 items-center text-center gap-2">
-                    <span className="text-3xl">🧘‍♀️</span>
-                    <p className="font-semibold">{posture}</p>
+                    <span className="text-3xl">{emoji}</span>
+                    <p className="font-semibold">{name}</p>
+                    {aka && <p className="text-xs opacity-60">aka {aka}</p>}
                     <span className="link link-primary text-sm">Watch on Instagram ↗</span>
                   </div>
                 </a>
