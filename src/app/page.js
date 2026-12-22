@@ -153,7 +153,7 @@ export default function Home() {
           priority
           className="rounded-full"
         />
-        <section className="justify-items-center text-center">
+        <section className="justify-items-center text-center -mt-6">
           <h1 className="flex justify-center">
             <Image
               src="/joyanna-yoga-logo.svg"
@@ -164,7 +164,7 @@ export default function Home() {
               className="w-[220px] md:w-[300px] h-auto"
             />
           </h1>
-          <h2 className="text-2xl space-y-2 md:text-3xl lg:txt-4xl text-align-center">Yoga is a Moving Meditation</h2>
+          <h2 className="text-2xl space-y-2 md:text-3xl lg:txt-4xl text-align-center mt-6">Yoga is a Moving Meditation</h2>
           <p>
             <span className="text-lg font-bold">Joyanna</span> is a yoga instructor based in Knoxville, Tennessee. Joyanna is passionate about helping others find their own joy through movement and mindfulness.
           </p>
