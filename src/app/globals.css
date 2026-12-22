@@ -1,74 +1,45 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+/* Palette pulled from Joyanna's profile photo:
+   454566 indigo · 9D5F8B mauve · 8484CA periwinkle · A7A7E0 light periwinkle
+   048287 teal · 39393F / 1E1E1E neutral grays.
+   All text/background pairs below meet WCAG AA contrast (>= 4.5:1). */
 @plugin "daisyui/theme" {
   name: "sweetwave";
   default: true;
   prefersdark: true;
   color-scheme: "dark";
 
-  --color-base-100: rgb(72, 50, 50);
-  --color-base-200: rgb(68, 46, 46);
-  --color-base-300: rgb(84, 54, 54);
-  --color-base-content: rgb(247, 237, 232);
-  --color-primary: rgb(255, 157, 92);
-  --color-primary-content: rgb(93, 33, 58);
-  --color-secondary: rgb(225, 220, 202);
-  --color-secondary-content: rgb(93, 77, 66);
-  --color-accent: rgb(240, 184, 120);
-  --color-accent-content: rgb(84, 47, 47);
-  --color-neutral: rgb(131, 85, 85);
-  --color-neutral-content: rgb(232, 224, 210);
-  --color-info: rgb(225, 183, 146);
-  --color-info-content: rgb(99, 72, 72);
-  --color-success: rgb(222, 186, 150);
-  --color-success-content: rgb(54, 45, 41);
-  --color-warning: rgb(237, 197, 176);
-  --color-warning-content: rgb(111, 90, 73);
-  --color-error: rgb(211, 127, 110);
-  --color-error-content: rgb(62, 42, 42);
+  /* Neutral gray background with layered elevation */
+  --color-base-100: rgb(30, 30, 30);     /* #1E1E1E */
+  --color-base-200: rgb(41, 41, 46);     /* elevated surfaces / cards */
+  --color-base-300: rgb(57, 57, 63);     /* #39393F borders / dividers */
+  --color-base-content: rgb(237, 237, 242); /* ~15:1 on base-100 */
 
-  
-      /* --color-base-100: rgb(54, 24, 24);
-  --color-base-200: rgb(72, 32, 32);
-  --color-base-300: rgb(90, 41, 41);
-  --color-base-content: rgb(255, 237, 228);
-  --color-primary: rgb(255, 114, 92);
-  --color-primary-content: #5c2452ff;
-  --color-secondary: rgb(255, 239, 181);
-  --color-secondary-content: rgb(87, 68, 54);
-  --color-accent: rgb(255, 187, 109);
-  --color-accent-content: rgb(92, 36, 36);
-  --color-neutral: rgb(134, 74, 74);
-  --color-neutral-content: rgb(255, 245, 228);
-  --color-info: rgb(255, 178, 111);
-  --color-info-content: rgb(87, 54, 54);
-  --color-success: rgb(255, 196, 137);
-  --color-success-content: rgb(54, 45, 41);
-  --color-warning: rgb(255, 195, 163);
-  --color-warning-content: rgb(134, 94, 62);
-  --color-error: #ff785cff;
-  --color-error-content: rgb(77, 36, 36); */
-  /* --color-base-100: #1c1836ff;
-  --color-base-200: #252048ff;
-  --color-base-300: #2f295aff;
-  --color-base-content: #e8e4ffff;
-  --color-primary: #ef5cffff;
-  --color-primary-content: #5c2452ff;
-  --color-secondary: #b5d9ffff;
-  --color-secondary-content: #363e57ff;
-  --color-accent: #aa6dffff;
-  --color-accent-content: #4d245cff;
-  --color-neutral: #614a86ff;
-  --color-neutral-content: #e8e4ffff;
-  --color-info: #6faaffff;
-  --color-info-content: #363e57ff;
-  --color-success: #89ffb5ff;
-  --color-success-content: #29362fff;
-  --color-warning: #fff2a3ff;
-  --color-warning-content: #866d3eff;
-  --color-error: #ff785cff;
-  --color-error-content: #3d244dff; */
+  /* Periwinkle brand — highlight (light) + lowlight (dark indigo) are set via
+     accent/neutral below */
+  --color-primary: rgb(132, 132, 202);   /* #8484CA */
+  --color-primary-content: rgb(30, 30, 30); /* 4.9:1 */
+
+  --color-secondary: rgb(157, 95, 139);  /* #9D5F8B mauve */
+  --color-secondary-content: rgb(255, 255, 255); /* 4.7:1 */
+
+  --color-accent: rgb(4, 130, 135);      /* #048287 teal */
+  --color-accent-content: rgb(255, 255, 255); /* 4.6:1 */
+
+  --color-neutral: rgb(69, 69, 102);     /* #454566 indigo lowlight */
+  --color-neutral-content: rgb(231, 231, 242);
+
+  --color-info: rgb(167, 167, 224);      /* #A7A7E0 light periwinkle highlight */
+  --color-info-content: rgb(30, 30, 30);
+  --color-success: rgb(4, 130, 135);     /* teal */
+  --color-success-content: rgb(255, 255, 255);
+  --color-warning: rgb(224, 164, 88);    /* soft amber for legibility */
+  --color-warning-content: rgb(30, 30, 30);
+  --color-error: rgb(224, 107, 107);     /* soft red for form validation */
+  --color-error-content: rgb(30, 30, 30);
+
   --radius-selector: 2rem;
   --radius-field: 2rem;
   --radius-box: 2rem;
@@ -79,13 +50,8 @@
   --noise: 1;
 }
 
-
 :root {
-  /* --background: #28293f;
-  --foreground: #ededed; */
-
   font-size: 16px;
-
 }
 
 @media screen and (min-width: 320px) {
@@ -96,35 +62,21 @@
 
 @media screen and (min-width: 1000px) {
   html {
-    font-size: 22px; 
+    font-size: 22px;
   }
 }
 
-/* @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-} */
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #28293f;
-    --foreground: #ededed;
-  }
-} */
-
 body {
-  /* background: var(--background); */
-  /* color: var(--foreground); */
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, Arial, sans-serif;
   line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 p {
   margin: 0.5rem 0;
 }
-
-/* h1, h2, h3 {
-  font-size: 2rem;
-} */

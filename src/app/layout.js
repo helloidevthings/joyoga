@@ -1,14 +1,16 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const SITE_URL = "https://joyogaflow.com";
@@ -16,11 +18,11 @@ const SITE_URL = "https://joyogaflow.com";
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Joyanna Yoga (Joyoga) — Hot Vinyasa, Power & Yin Classes in Knoxville, TN",
+    default: "Joyanna Yoga (Joyoga) — Hot Vinyasa, Power & Yin Classes in Knoxville, Tennessee",
     template: "%s | Joyoga",
   },
   description:
-    "Joyanna is a yoga instructor in Knoxville, TN, teaching hot vinyasa, hot power, vinyasa flow, yin, and yoga for climbers at Crunch Bearden, Crunch Fountain City, and Climbing Roots. See her weekly class schedule.",
+    "Joyanna is a yoga instructor in Knoxville, Tennessee, teaching hot vinyasa, hot power, vinyasa flow, yin, and yoga for climbers at Crunch Bearden, Crunch Fountain City, and Climbing Roots. See her weekly class schedule.",
   keywords: [
     "Joyanna",
     "Joyanna yoga",
@@ -44,25 +46,25 @@ export const metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Joyoga",
-    title: "Joyanna Yoga (Joyoga) — Yoga Classes in Knoxville, TN",
+    title: "Joyanna Yoga (Joyoga) — Yoga Classes in Knoxville, Tennessee",
     description:
-      "Hot vinyasa, power, vinyasa, yin, and yoga for climbers with Joyanna in Knoxville, TN. See her weekly class schedule.",
+      "Hot vinyasa, power, vinyasa, yin, and yoga for climbers with Joyanna in Knoxville, Tennessee. See her weekly class schedule.",
     locale: "en_US",
     images: [
       {
-        url: "/joyanna-profile-yoga.jpg",
+        url: "/joyanna-profile-pic-og.jpg",
         width: 1200,
         height: 1200,
-        alt: "Joyanna, yoga instructor in Knoxville, TN",
+        alt: "Joyanna, yoga instructor in Knoxville, Tennessee",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joyanna Yoga (Joyoga) — Yoga Classes in Knoxville, TN",
+    title: "Joyanna Yoga (Joyoga) — Yoga Classes in Knoxville, Tennessee",
     description:
-      "Hot vinyasa, power, vinyasa, yin, and yoga for climbers with Joyanna in Knoxville, TN.",
-    images: ["/joyanna-profile-yoga.jpg"],
+      "Hot vinyasa, power, vinyasa, yin, and yoga for climbers with Joyanna in Knoxville, Tennessee.",
+    images: ["/joyanna-profile-pic-og.jpg"],
   },
   robots: {
     index: true,
@@ -85,9 +87,9 @@ const personJsonLd = {
   alternateName: ["Joyanna Yoga", "Joyoga"],
   jobTitle: "Yoga Instructor",
   description:
-    "Yoga instructor in Knoxville, TN teaching hot vinyasa, hot power, vinyasa flow, yin, and yoga for climbers.",
+    "Yoga instructor in Knoxville, Tennessee teaching hot vinyasa, hot power, vinyasa flow, yin, and yoga for climbers.",
   url: SITE_URL,
-  image: `${SITE_URL}/joyanna-profile-yoga.jpg`,
+  image: `${SITE_URL}/joyanna-profile-pic-og.jpg`,
   sameAs: [
     "https://www.instagram.com/joyannayoga",
     "https://open.spotify.com/user/31wikm4sn5jyzmi7w74zaf4aara4",
@@ -106,7 +108,7 @@ const personJsonLd = {
     address: {
       "@type": "PostalAddress",
       addressLocality: "Knoxville",
-      addressRegion: "TN",
+      addressRegion: "Tennessee",
       addressCountry: "US",
     },
   },
@@ -117,7 +119,7 @@ const websiteJsonLd = {
   "@type": "WebSite",
   name: "Joyoga",
   url: SITE_URL,
-  about: "Yoga classes with Joyanna in Knoxville, TN",
+  about: "Yoga classes with Joyanna in Knoxville, Tennessee",
 };
 
 export default function RootLayout({ children }) {
@@ -134,7 +136,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${bricolage.variable} antialiased`}
       >
         {children}
       </body>

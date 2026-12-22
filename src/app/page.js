@@ -126,7 +126,7 @@ const classEventsJsonLd = {
           address: {
             "@type": "PostalAddress",
             addressLocality: "Knoxville",
-            addressRegion: "TN",
+            addressRegion: "Tennessee",
             addressCountry: "US",
           },
         },
@@ -137,7 +137,7 @@ const classEventsJsonLd = {
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
+    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-inter)]">
       <GoogleAnalytics gaId="G-5ZJY5MZT6M" />
       <script
         type="application/ld+json"
@@ -146,17 +146,27 @@ export default function Home() {
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-center w-full max-w-3xl mx-auto">
 
         <Image
-          src="/joyanna-profile-yoga-md.jpg"
-          alt="Joyanna, yoga instructor in Knoxville, TN"
+          src="/joyanna-profile-pic.jpg"
+          alt="Joyanna, yoga instructor in Knoxville, Tennessee"
           width={200}
           height={200}
+          priority
           className="rounded-full"
         />
         <section className="justify-items-center text-center">
-          <h1 className="text-4xl md:text-6xl lg:txt-8xl space-y-5">Joyoga</h1>
+          <h1 className="flex justify-center">
+            <Image
+              src="/joyanna-yoga-logo.svg"
+              alt="Joyanna Yoga"
+              width={300}
+              height={126}
+              priority
+              className="w-[220px] md:w-[300px] h-auto"
+            />
+          </h1>
           <h2 className="text-2xl space-y-2 md:text-3xl lg:txt-4xl text-align-center">Yoga is a Moving Meditation</h2>
           <p>
-            <span className="text-lg font-bold">Joyanna</span> is a yoga instructor based in Knoxville, TN. Joyanna is passionate about helping others find their own joy through movement and mindfulness.
+            <span className="text-lg font-bold">Joyanna</span> is a yoga instructor based in Knoxville, Tennessee. Joyanna is passionate about helping others find their own joy through movement and mindfulness.
           </p>
         </section>
         <section className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center sm:justify-center w-full">
