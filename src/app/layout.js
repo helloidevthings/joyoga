@@ -18,8 +18,8 @@ const SITE_URL = "https://joyogaflow.com";
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Joyanna Yoga (Joyoga) — Hot Vinyasa, Power & Yin Classes in Knoxville, Tennessee",
-    template: "%s | Joyoga",
+    default: "Joyanna Yoga: Hot Vinyasa, Power & Yin Classes in Knoxville, Tennessee",
+    template: "%s | Joyanna Yoga",
   },
   description:
     "Joyanna is a yoga instructor in Knoxville, Tennessee, teaching hot vinyasa, hot power, vinyasa flow, yin, and yoga for climbers at Crunch Bearden, Crunch Fountain City, and Climbing Roots. See her weekly class schedule.",
@@ -45,8 +45,8 @@ export const metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Joyoga",
-    title: "Joyanna Yoga (Joyoga) — Yoga Classes in Knoxville, Tennessee",
+    siteName: "Joyanna Yoga",
+    title: "Joyanna Yoga in Knoxville, Tennessee",
     description:
       "Hot vinyasa, power, vinyasa, yin, and yoga for climbers with Joyanna in Knoxville, Tennessee. See her weekly class schedule.",
     locale: "en_US",
@@ -61,7 +61,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joyanna Yoga (Joyoga) — Yoga Classes in Knoxville, Tennessee",
+    title: "Joyanna Yoga in Knoxville, Tennessee",
     description:
       "Hot vinyasa, power, vinyasa, yin, and yoga for climbers with Joyanna in Knoxville, Tennessee.",
     images: ["/joyanna-profile-pic-og.jpg"],
@@ -117,7 +117,8 @@ const personJsonLd = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Joyoga",
+  name: "Joyanna Yoga",
+  alternateName: "Joyoga",
   url: SITE_URL,
   about: "Yoga classes with Joyanna in Knoxville, Tennessee",
 };

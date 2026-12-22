@@ -62,7 +62,7 @@ const subs = [
 
 // This week's peak-posture preview. Reels can share one URL or each posture can link its own.
 const peakPostures = {
-  intro: "Preview this week's peak postures before class — all in one reel. 🎥",
+  intro: "Preview this week's peak postures before class, all in one reel. 🎥",
   reelUrl: "https://www.instagram.com/reel/DglMUC5x8Tm/",
   postures: [
     { emoji: "🎅", name: "Elf on a Shelf", aka: "Wide-Legged Rocker" },
