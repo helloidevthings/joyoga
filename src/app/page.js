@@ -33,6 +33,12 @@ const classTypes = {
     heat: "Not heated",
     description: "Opens up the hips, shoulders, and forearms to help you recover and climb stronger.",
   },
+  yin: {
+    icon: "🌙",
+    name: "Yin Yoga",
+    heat: "Not heated",
+    description: "Long, meditative holds in floor poses to release deep connective tissue. Calming and restorative.",
+  },
 };
 
 const schedule = [
@@ -47,6 +53,19 @@ const schedule = [
     ],
   },
 ];
+
+// One-off classes Joyanna is covering this week. Clear this out when the week ends.
+const subs = [
+  { date: "Wednesday, Dec 23", time: "8:00pm", location: "Climbing Roots, South Knox", type: "yin" },
+  { date: "Thursday, Dec 24", time: "10:30am", location: "Crunch Fountain City", type: "hotVinyasa" },
+];
+
+// This week's peak-posture preview. Reels can share one URL or each posture can link its own.
+const peakPostures = {
+  intro: "Preview this week's peak postures before class — all in one reel. 🎥",
+  reelUrl: "https://www.instagram.com/reel/DglMUC5x8Tm/",
+  postures: ["Wide-Legged Rocker", "Toppling Tree", "Star Pose"],
+};
 
 export default function Home() {
   return (
@@ -117,6 +136,39 @@ export default function Home() {
             ))}
           </ul>
 
+          {subs.length > 0 && (
+            <div className="mt-10">
+              <h3 className="text-3xl text-center">This Week&apos;s Subs</h3>
+              <p className="text-center mt-2 opacity-80">One-off classes I&apos;m covering this week. 🙌</p>
+              <ul className="flex flex-col gap-4 mt-6">
+                {subs.map(({ date, time, location, type }) => {
+                  const c = classTypes[type];
+                  return (
+                    <li key={date + time + location} className="card bg-base-200 shadow-sm border border-primary/30">
+                      <div className="card-body p-5 gap-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <h4 className="text-2xl font-bold">{date}</h4>
+                          <span className="badge badge-primary">Sub</span>
+                        </div>
+                        <div className="flex flex-col gap-1">
+                          <p className="text-lg font-semibold">{time}</p>
+                          <a
+                            className="link link-hover"
+                            href={locations[location]}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >📍 {location}</a>
+                          <p className="mt-2 font-semibold">{c.icon} {c.name} <span className="font-normal opacity-70">· {c.heat}</span></p>
+                          <p className="text-sm opacity-80">{c.description}</p>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
           <br />
           <hr />
           <br />
@@ -138,6 +190,29 @@ export default function Home() {
           </Link>
         </section> */}
         </section>
+        {peakPostures.postures.length > 0 && (
+          <section className="w-full">
+            <h3 className="text-3xl text-center">This Week&apos;s Peak Postures</h3>
+            <p className="text-center mt-2 opacity-80">{peakPostures.intro}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+              {peakPostures.postures.map((posture) => (
+                <a
+                  key={posture}
+                  className="card bg-base-200 shadow-sm hover:shadow-md transition-shadow"
+                  href={peakPostures.reelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="card-body p-5 items-center text-center gap-2">
+                    <span className="text-3xl">🧘‍♀️</span>
+                    <p className="font-semibold">{posture}</p>
+                    <span className="link link-primary text-sm">Watch on Instagram ↗</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
         <section>
         <h3 className="text-2xl">🧪 Methodologies</h3>
         <h4 className="text-1xl font-bold">🧘‍♀️ Meditation</h4>
