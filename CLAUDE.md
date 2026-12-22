@@ -52,6 +52,33 @@ Netlify is connected to this repo's GitHub via its dashboard git integration (th
 So: edit → commit → PR → merge to `main`, and the live site updates on its own. No manual
 deploy step needed.
 
+## Brand & design system
+
+- **Name:** "Joyanna Yoga" is the primary brand (site title, logo wordmark). "Joyoga"
+  is kept as an `alternateName` in structured data and lives on in the domain
+  (joyogaflow.com) — don't delete it, it still earns search coverage.
+- **Theme:** a single daisyUI theme named `sweetwave` in `src/app/globals.css`. Palette
+  pulled from Joyanna's profile photo: periwinkle `#8484CA` (primary), teal `#048287` +
+  mauve `#9D5F8B` (accents), light periwinkle `#A7A7E0` (highlight/links), neutral grays
+  `#1E1E1E`/`#39393F` (background). Dark theme.
+- **Accessibility:** keep every text/background pair at WCAG AA (≥4.5:1) when changing
+  colors. There's a quick contrast-check node snippet pattern used in commit history.
+- **Fonts:** Inter (body) + Bricolage Grotesque (headings) via `next/font` (self-hosted).
+  Headings bound to `--font-bricolage` in `globals.css`; body to `--font-inter`.
+- **Images:** compress new photos before committing — source photos are multi-MB. Use the
+  installed `sharp` package (resize + `mozjpeg`) to produce a ~800px hero JPG and a 1200px
+  social/OG image in `public/`. The logo (`public/joyanna-yoga-logo.svg`) is white +
+  periwinkle, built for the dark background.
+
+## Netlify specifics
+
+- Site name `joyogago`, ID `54082880-a8bb-421b-90f7-d52017c0e70d`, live at joyogaflow.com.
+- **Known gotcha:** the GitHub→Netlify webhook has been flaky about rebuilding *PR deploy
+  previews* after the first push (later commits silently don't rebuild). Production builds
+  from `main` have been reliable. If a preview looks stale, run `netlify deploy --build`
+  for a fresh draft URL, or preview locally with `npm run dev`. After merging, confirm the
+  production build fired; if not, `netlify deploy --build --prod` publishes manually.
+
 ## Dev
 
 - `npm run dev` — local dev server
