@@ -56,18 +56,16 @@ const schedule = [
 
 // One-off classes Joyanna is covering this week. Clear this out when the week ends.
 const subs = [
-  { date: "Wednesday, Dec 23", time: "8:00pm", location: "Climbing Roots, South Knox", type: "yin" },
-  { date: "Thursday, Dec 24", time: "10:30am", location: "Crunch Fountain City", type: "hotVinyasa" },
+  { date: "Wednesday, Dec 30", time: "8:00pm", location: "Climbing Roots, South Knox", type: "yin" },
 ];
 
 // This week's peak-posture preview. Reels can share one URL or each posture can link its own.
 const peakPostures = {
-  intro: "Preview this week's peak postures before class — all in one reel. 🎥",
-  reelUrl: "https://www.instagram.com/reel/DglMUC5x8Tm/",
+  // Leave reelUrl empty ("") when there's no reel yet — cards render without a link.
+  intro: "Here's the peak posture we're building toward in class this week.",
+  reelUrl: "",
   postures: [
-    { emoji: "🎅", name: "Elf on a Shelf", aka: "Wide-Legged Rocker" },
-    { emoji: "🎄", name: "Toppling Tree" },
-    { emoji: "⭐️", name: "Star Pose" },
+    { emoji: "🦗", name: "Baby Grasshopper" },
   ],
 };
 
@@ -277,22 +275,33 @@ export default function Home() {
             <h3 className="text-3xl text-center">This Week&apos;s Peak Postures</h3>
             <p className="text-center mt-2 opacity-80">{peakPostures.intro}</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-              {peakPostures.postures.map(({ emoji, name, aka }) => (
-                <a
-                  key={name}
-                  className="card bg-base-200 shadow-sm hover:shadow-md transition-shadow"
-                  href={peakPostures.reelUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+              {peakPostures.postures.map(({ emoji, name, aka }) => {
+                const body = (
                   <div className="card-body p-5 items-center text-center gap-2">
                     <span className="text-3xl">{emoji}</span>
                     <p className="font-semibold">{name}</p>
                     {aka && <p className="text-xs opacity-60">aka {aka}</p>}
-                    <span className="link link-primary text-sm">Watch on Instagram ↗</span>
+                    {peakPostures.reelUrl && (
+                      <span className="link link-primary text-sm">Watch on Instagram ↗</span>
+                    )}
                   </div>
-                </a>
-              ))}
+                );
+                return peakPostures.reelUrl ? (
+                  <a
+                    key={name}
+                    className="card bg-base-200 shadow-sm hover:shadow-md transition-shadow"
+                    href={peakPostures.reelUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div key={name} className="card bg-base-200 shadow-sm">
+                    {body}
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}
